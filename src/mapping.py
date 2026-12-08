@@ -31,7 +31,7 @@ def verify_order(npz_path, csv_labels, n=200):
     """逐位比较前 n 条的标签序列"""
     with np.load(npz_path) as z:
         y = z["train_labels"][:n]
-    m = min(n, len(csv_labels))
+    m = int(min(n, len(csv_labels), len(y)))
     agree = float((y[:m] == csv_labels[:m]).all(axis=1).mean())
     return dict(n_checked=int(m), row_agreement=agree,
                 passed=bool(agree >= 0.99))

@@ -59,3 +59,35 @@ src/report.py  汇总与出图
 
 - 映射是否成立依赖「npz 顺序 = Image Index 升序」这一前提，必须用标签序列逐位校验，校验不过则退回官方划分并在论文中写明。
 - VinDr-CXR 需认证，作为选做外测，不进入主线。
+
+## 文档
+
+- `docs/创新点与风险.md`：创新点、证据、适用边界与风险预案（与提交老师的说明同源）
+- `docs/实验计划与验收.md`：分组表、指标口径、假设判定标准与命令
+- `results/RESULTS.md`：结果表模板，真实数据跑完后回填
+
+## 自检
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q          # 不下载数据，合成数据上验证指标、冻结模式、映射顺序与端到端流程
+```
+
+## 常用命令（Makefile）
+
+```bash
+make install   # 安装依赖
+make smoke     # 合成数据自检
+make m0        # 冻结主干
+make m1        # 末段微调
+make matrix    # 2 配置 × 3 种子
+make mapping   # 患者映射核验
+make report    # 汇总与出图
+make demo      # 生成演示页
+make test      # 跑自检用例
+```
+
+## 数据说明
+
+ChestMNIST 28×28 的 npz 约 60 MB，需自行下载后放入 `data/`，并校验
+MD5 `02c8a6516a18b556561a56cbdd36c4a8`。原始 PNG 约 45 GB，仅在映射需要内容匹配时使用。
