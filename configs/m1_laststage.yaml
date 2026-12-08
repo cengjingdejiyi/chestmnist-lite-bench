@@ -1,0 +1,40 @@
+# m1_laststage
+run_name: m1_laststage
+n_classes: 5
+
+data:
+  source: medmnist
+  size: 28
+  npz: null
+  root: data
+  classes: [0, 1, 2, 3, 4]
+  max_train: null
+  max_val: null
+  max_test: null
+  num_workers: 0
+  augment: True
+
+model:
+  name: resnet18
+  pretrained: True
+  adapt_small_input: True
+  mode: last_stage
+
+loss:
+  name: bce
+  gamma: 2.0
+  alpha: 0.25
+
+train:
+  epochs: 12
+  batch_size: 128
+  lr: 0.001
+  weight_decay: 0.01
+  patience: 4
+  seed: 0
+
+eval:
+  grid_lo: 0.05
+  grid_hi: 0.95
+  grid_step: 0.05
+
